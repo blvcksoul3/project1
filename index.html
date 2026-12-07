@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KIMATHI FM 98.4</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #100e18;
+            color: white;
+        }
+
+        header {
+            background: #080710;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: orange;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        .home {
+            background: #33205c;
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .home h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .home span {
+            color: orange;
+        }
+
+        .home p {
+            margin-bottom: 25px;
+        }
+
+        button {
+            background: orange;
+            color: black;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        section h2 {
+            color: orange;
+            margin-bottom: 25px;
+        }
+
+        .player {
+            background: #211b32;
+        }
+
+        audio {
+            width: 300px;
+            max-width: 100%;
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #211b32;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #555;
+        }
+
+        th {
+            background: orange;
+            color: black;
+        }
+
+        .on-air {
+            background: #65451f;
+            font-weight: bold;
+            border: 2px solid orange;
+        }
+
+        .presenters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: #211b32;
+            padding: 25px;
+            width: 200px;
+            border-radius: 10px;
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: orange;
+            margin: 10px;
+        }
+
+        form {
+            max-width: 400px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        input, textarea {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #080710;
+            padding: 25px;
+            text-align: center;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                display: inline-block;
+            }
+
+            .home h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <h1>KIMATHI FM 98.4</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#presenters">Presenters</a>
+        <a href="#request">Request Song</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+<section class="home" id="home">
+
+    <h2>Welcome to <span>KIMATHI FM</span></h2>
+
+    <p>Your favourite station for music and entertainment.</p>
+
+    <a href="#player">
+        <button>LISTEN NOW</button>
+    </a>
+
+</section>
+
+
+<!-- RADIO PLAYER -->
+<section class="player" id="player">
+
+    <h2>NOW PLAYING: MUSIC MIX</h2>
+
+    <audio id="radioAudio" controls>
+        <source src="music/radio.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <p id="status">Ready to play</p>
+
+</section>
+
+
+<!-- RADIO SCHEDULE -->
+<section id="schedule">
+
+    <h2>RADIO SHOW SCHEDULE</h2>
+
+    <table>
+
+        <tr>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Programme</th>
+            <th>Presenter</th>
+        </tr>
+
+        <tr data-day="1" data-start="06:00" data-end="10:00">
+            <td>Monday</td>
+            <td>6 AM - 10 AM</td>
+            <td>Morning Show</td>
+            <td>John Doe</td>
+        </tr>
+
+        <tr data-day="2" data-start="14:00" data-end="16:00">
+            <td>Tuesday</td>
+            <td>2 PM - 4 PM</td>
+            <td>Afternoon Show</td>
+            <td>Jane Smith</td>
+        </tr>
+
+        <tr data-day="3" data-start="18:00" data-end="20:00">
+            <td>Wednesday</td>
+            <td>6 PM - 8 PM</td>
+            <td>Evening Show</td>
+            <td>Mike Johnson</td>
+        </tr>
+
+        <tr data-day="4" data-start="22:00" data-end="24:00">
+            <td>Thursday</td>
+            <td>10 PM - 12 AM</td>
+            <td>Late Night Show</td>
+            <td>Emily Davis</td>
+        </tr>
+
+        <tr data-day="5" data-start="12:00" data-end="14:00">
+            <td>Friday</td>
+            <td>12 PM - 2 PM</td>
+            <td>Weekend Kickoff</td>
+            <td>David Wilson</td>
+        </tr>
+
+    </table>
+
+    <p id="onAir">Checking current programme...</p>
+
+</section>
+
+
+<!-- PRESENTERS -->
+<section id="presenters">
+
+    <h2>MEET OUR PRESENTERS</h2>
+
+    <div class="presenters">
+
+        <div class="card">
+            <img src="https://placehold.co/200x200" alt="John Doe">
+            <h3>John Doe</h3>
+            <p>Morning Show</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x200" alt="Jane Smith">
+            <h3>Jane Smith</h3>
+            <p>Afternoon Show</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x200" alt="Mike Johnson">
+            <h3>Mike Johnson</h3>
+            <p>Evening Show</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x200" alt="Emily Davis">
+            <h3>Emily Davis</h3>
+            <p>Late Night Show</p>
+        </div>
+
+        <div class="card">
+            <img src="https://placehold.co/200x200" alt="David Wilson">
+            <h3>David Wilson</h3>
+            <p>Weekend Kickoff</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SONG REQUEST FORM -->
+<section id="request">
+
+    <h2>REQUEST YOUR FAVOURITE SONG</h2>
+
+    <p>Send us your favourite song and let us play it!</p>
+
+    <br>
+
+    <form id="requestForm">
+
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Song Title</label>
+        <input type="text" id="song" placeholder="Enter song title" required>
+
+        <label>Artist Name</label>
+        <input type="text" id="artist" placeholder="Enter artist name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="0712345678" required>
+
+        <label>Dedication</label>
+        <textarea id="dedication" placeholder="Write your dedication"></textarea>
+
+        <button type="submit">SUBMIT SONG REQUEST</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>KIMATHI FM 98.4</h2>
+
+    <p>Your Music. Your Vibe!</p>
+
+    <p>&copy; 2026 KIMATHI FM. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+// 1. HIGHLIGHT CURRENT RADIO SHOW
+
+function highlightShow() {
+
+    let now = new Date();
+
+    let day = now.getDay();
+
+    let time = now.getHours() * 60 + now.getMinutes();
+
+    let shows = document.querySelectorAll("[data-day]");
+
+    let currentShow = null;
+
+    shows.forEach(function(show) {
+
+        let start = show.dataset.start.split(":");
+        let end = show.dataset.end.split(":");
+
+        let startTime = Number(start[0]) * 60 + Number(start[1]);
+        let endTime = Number(end[0]) * 60 + Number(end[1]);
+
+        show.classList.remove("on-air");
+
+        if (day == show.dataset.day &&
+            time >= startTime &&
+            time < endTime) {
+
+            show.classList.add("on-air");
+
+            currentShow = show;
+
+        }
+
+    });
+
+    document.getElementById("onAir").textContent =
+        currentShow
+        ? "NOW ON AIR: " + currentShow.cells[2].textContent
+        : "No scheduled programme currently on air.";
+
+}
+
+highlightShow();
+
+setInterval(highlightShow, 60000);
+
+
+// 2. AUDIO PLAY AND PAUSE
+
+let audio = document.getElementById("radioAudio");
+
+audio.addEventListener("play", function() {
+
+    document.getElementById("status").textContent =
+        "Radio is playing";
+
+});
+
+audio.addEventListener("pause", function() {
+
+    document.getElementById("status").textContent =
+        "Radio is paused";
+
+});
+
+
+// 3. SONG REQUEST FORM VALIDATION
+
+document.getElementById("requestForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+
+    let song = document.getElementById("song").value.trim();
+
+    let artist = document.getElementById("artist").value.trim();
+
+    let phone = document.getElementById("phone").value.trim();
+
+    let dedication = document.getElementById("dedication").value.trim();
+
+    let message = document.getElementById("message");
+
+    if (!name || !song || !artist || !phone) {
+
+        message.style.color = "red";
+
+        message.textContent = "Please fill in all required fields.";
+
+        return;
+
+    }
+
+    if (!/^(?:\+?\d{10,15}|0\d{9})$/.test(phone.replace(/[\s-]/g, ""))) {
+
+        message.style.color = "red";
+
+        message.textContent = "Enter a valid phone number.";
+
+        return;
+
+    }
+
+    let request = {
+        name: name,
+        song: song,
+        artist: artist,
+        phone: phone,
+        dedication: dedication
+    };
+
+    let requests = JSON.parse(
+        localStorage.getItem("songRequests") || "[]"
+    );
+
+    requests.push(request);
+
+    localStorage.setItem(
+        "songRequests",
+        JSON.stringify(requests)
+    );
+
+    message.style.color = "lightgreen";
+
+    message.textContent =
+        "Thank you " + name +
+        "! Your song request has been received.";
+
+    document.getElementById("requestForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>

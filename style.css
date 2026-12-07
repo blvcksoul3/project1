@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #333;
+   color: #faf6f6;
+    }
+    header {
+    background-color: #333;
+    color: #461717;
+    padding: 20px 0;
+    text-align: center;
+    }
+    header h1 {
+        color: #faf6f6;
+    }
+    nav a:hover{
+        color: #orange;
+    }
+    section {
+        padding: 40px 20px;
+        text-align: center;
+    }
+    .hero {
+        background-color: #33205c;
+        color: white;
+        padding: 70px 20px;
+    }
+    table {
+        width: 90%;
+        border-collapse: collapse;
+        margin: 20px auto;
+        background:white ;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 15px;
+        text-align: left;
+    }
+    th {
+        background-color: #17102e;
+        color: white;
+    }
+.on-air {
+    background-color: #ffe0a3;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.presenters {
+    display:flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px #ccc;
+    width: 220px;
+    padding: 20px;
+}   
+.card img {
+    width: 150 px;
+    height: ;
+    border-radius: 50%;
+    object-fit: cover;
+}
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f4f4f4;
+    display: flex;
+    text-align: left;
+}
+input{
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+button {
+    padding: 12px 20px;
+    background-color: orange;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover{
+    background-color: dark orange;
+}
+footer {
+    background-color: #17102e;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+#message {
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
+}
