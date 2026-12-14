@@ -510,3 +510,18 @@ document.getElementById("requestForm")
 
 </body>
 </html>
+<h2>Add New Task</h2>
+
+<form id="taskForm">
+    <input type="text" id="taskName" placeholder="Task name" required>
+
+    <input type="text" id="assignedTo" placeholder="Assign to" required>
+
+    <select id="taskStatus">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+    </select>
+
+    <button type="submit">Add Task</button>
+</form>
