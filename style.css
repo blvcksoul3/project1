@@ -107,3 +107,246 @@ footer {
     font-weight: bold;
     margin-top: 15px;
 }
+/* ==============================
+   RADIO PLAYER SECTION
+================================ */
+
+.radio-player {
+    background: linear-gradient(135deg, #17102e, #33205c);
+    padding: 35px 20px;
+    border-radius: 15px;
+    max-width: 650px;
+    margin: 25px auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.radio-player h2 {
+    color: orange;
+    margin-bottom: 15px;
+}
+
+#radioAudio {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#status {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* ==============================
+   NAVIGATION IMPROVEMENTS
+================================ */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    background-color: orange;
+    color: #17102e;
+    border-radius: 5px;
+}
+
+/* ==============================
+   PROGRAMME SCHEDULE
+================================ */
+
+table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+table tbody tr:hover {
+    background-color: #ffe0a3;
+    color: #17102e;
+}
+
+table td {
+    color: #333;
+}
+
+table th {
+    padding: 17px;
+}
+
+.on-air {
+    background-color: #ff9800;
+    color: #17102e;
+    display: inline-block;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ==============================
+   PRESENTER CARD EFFECTS
+================================ */
+
+.card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.card img {
+    border: 4px solid orange;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    color: #17102e;
+    margin: 12px 0;
+}
+
+/* ==============================
+   SONG REQUEST FORM
+================================ */
+
+#requestForm {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#requestForm input,
+#requestForm select,
+#requestForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+#requestForm input:focus,
+#requestForm select:focus,
+#requestForm textarea:focus {
+    border-color: orange;
+    box-shadow: 0 0 5px rgba(255, 165, 0, 0.5);
+}
+
+#requestForm button {
+    background-color: #ff9800;
+    color: #17102e;
+    transition: 0.3s ease;
+}
+
+#requestForm button:hover {
+    background-color: #e68900;
+    transform: scale(1.02);
+}
+
+/* ==============================
+   GENERAL BUTTON EFFECTS
+================================ */
+
+button {
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ==============================
+   FOOTER IMPROVEMENTS
+================================ */
+
+footer {
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================ */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media screen and (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .radio-player {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .presenters {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    table {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+    #requestForm {
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
