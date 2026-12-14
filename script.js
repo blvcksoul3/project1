@@ -91,3 +91,56 @@ document.getElementById("requestForm")
     }
 
 });
+// Update dashboard statistics
+function updateTaskStatistics() {
+    const total = managedTasks.length;
+
+    const pending = managedTasks.filter(
+        task => task.status === "Pending"
+    ).length;
+
+    const inProgress = managedTasks.filter(
+        task => task.status === "In Progress"
+    ).length;
+
+    const completed = managedTasks.filter(
+        task => task.status === "Completed"
+    ).length;
+
+    document.getElementById("totalTasks").textContent = total;
+    document.getElementById("pendingTasks").textContent = pending;
+    document.getElementById("inProgressTasks").textContent = inProgress;
+    document.getElementById("completedTasks").textContent = completed;
+}
+
+// Calculate task completion percentage
+function calculateProgress() {
+    const total = managedTasks.length;
+
+    if (total === 0) {
+        return 0;
+    }
+
+    const completed = managedTasks.filter(
+        task => task.status === "Completed"
+    ).length;
+
+    return Math.round((completed / total) * 100);
+}
+
+// Display task progress
+function displayTaskProgress() {
+    const progress = calculateProgress();
+
+    const progressElement = document.getElementById("taskProgress");
+
+    if (progressElement) {
+        progressElement.textContent = progress + "%";
+    }
+}
+
+// Run dashboard updates
+function refreshDashboard() {
+    updateTaskStatistics();
+    displayTaskProgress();
+}
